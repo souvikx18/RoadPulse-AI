@@ -1,0 +1,22 @@
+# RoadPulse AI — Backend Python Dependencies (Phase 1: Core & Supabase Database)
+fastapi==0.168.4
+uvicorn==0.58.0
+pydantic-settings==2.16.4
+sqlalchemy==2.1.10
+psycopg[binary]==3.3.11
+geoalchemy2==0.21.0
+alembic==1.20.1
+
+# Planned future dependencies (do not install until respective phase):
+# --- Optional Supabase REST / Auth / Storage SDK (Phase 2/3) ---
+# supabase
+#
+# --- Background Workers (Phase 3) ---
+# celery
+# redis
+#
+# --- AI / Computer Vision (Phase 4 — typically inside ai_engine or dedicated env) ---
+# ultralytics
+# torch
+# opencv-python
+# onnxruntime

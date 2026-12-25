@@ -1,0 +1,34 @@
+"""User ORM model."""
+
+from typing import TYPE_CHECKING
+
+from sqlalchemy import Boolean, Enum, String
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from app.core.database import Base
+from app.models.enums import UserRole
+from app.models.mixins import TimestampMixin
+
+if TYPE_CHECKING:
+    from app.models.inspection import Inspection
+
+
+class User(TimestampMixin, Base):
+    """Application user account (inspector, engineer, or admin)."""
+
+    __tablename__ = "users"
+
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    email: Mapped[str] = mapped_column(String(255), unique=True, index=True, nullable=False)
+    full_name: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    hashed_password: Mapped[str] = mapped_column(String(255), nullable=False)
+    role: Mapped[UserRole] = mapped_column(
+        Enum(UserRole, name="user_role", native_enum=False, length=32),
+        default=UserRole.INSPECTOR,
+        nullable=False,
+    )
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+
+    inspections: Mapped[list["Inspection"]] = relationship(
+        back_populates="uploader",
+    )
