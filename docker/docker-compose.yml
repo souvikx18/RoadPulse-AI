@@ -1,0 +1,27 @@
+# RoadPulse AI — Local Development Infrastructure
+# The primary database is now hosted on Supabase (managed PostgreSQL + PostGIS),
+# so no local PostgreSQL container is defined here.
+#
+# Redis is retained below for future Phase 3 Celery background workers.
+# Usage (from repository root in PowerShell):
+#   docker compose -f docker/docker-compose.yml --env-file .env up -d
+#   docker compose -f docker/docker-compose.yml --env-file .env ps
+#   docker compose -f docker/docker-compose.yml --env-file .env down
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: roadpulse-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  redis_data:
